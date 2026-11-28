@@ -1,0 +1,7 @@
+# Generated release packages
+/dist/
+
+# OS metadata
+.DS_Store
+Desktop.ini
+Thumbs.db
