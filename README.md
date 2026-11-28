@@ -1,6 +1,22 @@
 # Where You At, Dawg?
 
-See where players are before you invite them or join their group. The addon shows the reported zone of the group leader or solo player in WoW’s built-in Group Finder. For supported activities, it estimates how close they are to the instance entrance.
+**See where group leaders or solo players are relative to the dungeon entrance right in the Group Finder.**
+
+---
+
+Looking for a dungeon run? See who’s already close to the entrance while you browse.
+
+The addon adds the reported zone of the group leader or solo player to the built-in Looking For Group browser. For supported dungeons, color and distance dots show whether they’re nearby, a few zones away, or on another continent. When a listing covers several activities, hover over it to check proximity for each entrance.
+
+## How does it work?
+
+![Annotated Group Finder results showing reported zones, distance dots, and per-activity tooltip colors](assets/wuad-description.png)
+
+1. **See the zone on the result row.** Compare group and solo listings while you browse.
+2. **Read distance at a glance.** One green dot means nearby. Four red dots mean a different continent or world map.
+3. **Check each activity in the tooltip.** A group listing several dungeons can be close to one entrance and far from another.
+
+Distance is based on zone connections and reflects the reported location of the group leader or solo player. It’s a quick way to judge who’s already close to the entrance.
 
 ## Compatibility
 
@@ -8,7 +24,7 @@ World of Warcraft: Forever 1.60.1 (interface `16001`). No other addons are requi
 
 ## Using the addon
 
-Open Group Finder and browse listings. The zone appears on the right side of each result. Full-height dungeon results also show four dot positions below the zone name.
+Full-height dungeon results show four dot positions below the zone name.
 
 | Color | Filled dots | Meaning |
 | --- | --- | --- |
@@ -19,7 +35,7 @@ Open Group Finder and browse listings. The zone appears on the right side of eac
 | Light blue | 0 | Known zone with multiple supported activities in the listing |
 | Gray | 0 | Distance unavailable |
 
-Hover over a multi-activity listing to see proximity colors for individual activities. Select a single dungeon in the activity filter to show its distance color on the result row.
+Select a single dungeon in the activity filter to show its distance color on the result row.
 
 ## Commands and settings
 
