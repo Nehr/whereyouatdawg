@@ -31,6 +31,16 @@ The addon runs automatically. There are no slash commands or settings.
 - Proximity requires a recognized zone and an activity with a mapped entrance. The addon shows the reported zone in gray when it cannot estimate distance.
 - Distance counts zone transitions along a built-in set of routes, including selected shortcuts. It does not estimate travel time, exact position, or readiness to enter.
 
+## Building a release
+
+From the repository root, run `python scripts/build_dist.py`. The script reads `## Version` from `WhereYouAtDawg/WhereYouAtDawg.toc` and creates `dist/WhereYouAtDawg-<version>.zip`. A successful build replaces any ZIP with the same version.
+
+## Running tests
+
+With Python and Lua on your `PATH`, run `python scripts/run_tests.py` from the repository root. It reports a result for each suite and exits with a nonzero status if any suite fails.
+
+To run one suite directly, use `lua tests/zone_distance_test.lua`, `lua tests/gnomeregan_test.lua`, or `lua tests/scarlet_monastery_test.lua`. The tests use stubbed WoW APIs and run without the game client.
+
 ## License
 
 Distributed under the [MIT License](LICENSE).
