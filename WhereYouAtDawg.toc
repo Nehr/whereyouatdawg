@@ -1,0 +1,9 @@
+## Interface: 16001
+## AllowLoadGameType: camelot
+## Title: Where You At, Dawg?
+## Author: Nehr
+## Notes: Shows player zones and their distance from the instance entrance in the Looking For Group browser.
+## Version: 1.0.0
+
+ZoneDistance.lua
+WhereYouAtDawg.lua
