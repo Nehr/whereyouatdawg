@@ -39,7 +39,9 @@ From the repository root, run `python scripts/build_dist.py`. The script reads `
 
 With Python and Lua on your `PATH`, run `python scripts/run_tests.py` from the repository root. It reports a result for each suite and exits with a nonzero status if any suite fails.
 
-To run one suite directly, use `lua tests/zone_distance_test.lua`, `lua tests/gnomeregan_test.lua`, or `lua tests/scarlet_monastery_test.lua`. The tests use stubbed WoW APIs and run without the game client.
+GitHub Actions runs the same suites on pushes to `main` and pull requests targeting `main`. You can also run them from the **Tests** workflow in the **Actions** tab.
+
+To run one suite directly, pass its file to Lua, for example `lua tests/zone_lookup_test.lua`. The tests use stubbed WoW APIs and run without the game client.
 
 ## License
 

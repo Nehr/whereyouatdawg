@@ -8,6 +8,7 @@ import sys
 
 SUITES = (
     ("General zone distance", "zone_distance_test.lua"),
+    ("Zone and activity lookup", "zone_lookup_test.lua"),
     ("Gnomeregan shortcut", "gnomeregan_test.lua"),
     ("Scarlet Monastery tests", "scarlet_monastery_test.lua"),
 )
