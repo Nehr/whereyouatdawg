@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Add a custom icon to the in-game AddOns list.
+
 ## 1.0.0
 
 First public release for World of Warcraft: Forever 1.60.1 (interface `16001`).
