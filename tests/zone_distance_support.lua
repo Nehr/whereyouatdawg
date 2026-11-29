@@ -20,6 +20,8 @@ local areaNames = {
     [796] = "Scarlet Monastery",
 }
 
+local test = { addon = {}, mapChildrenByRoot = {}, mapInfoByID = {} }
+
 function CreateColor(red, green, blue)
     return { r = red, g = green, b = blue }
 end
@@ -30,19 +32,20 @@ function UnitFactionGroup(unit)
 end
 
 C_Map = {
-    GetMapChildrenInfo = function()
-        return {}
+    GetMapChildrenInfo = function(root)
+        return test.mapChildrenByRoot[root]
     end,
     GetMapInfo = function(mapID)
         local name = zoneNames[mapID]
-        return name and { name = name }
+        return test.mapInfoByID[mapID] or (name and { name = name })
     end,
     GetAreaInfo = function(areaID)
         return areaNames[areaID]
     end,
 }
 
-local test = { addon = {} }
+-- The standalone Lua test runner provides loadfile.
+---@diagnostic disable-next-line: undefined-global
 assert(loadfile("WhereYouAtDawg/ZoneDistance.lua"))("WhereYouAtDawg", test.addon)
 
 function test.setFaction(faction)

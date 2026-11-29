@@ -1,3 +1,4 @@
+---@diagnostic disable-next-line: undefined-global
 local test = dofile("tests/zone_distance_support.lua")
 local addon, expectDots = test.addon, test.expectDots
 

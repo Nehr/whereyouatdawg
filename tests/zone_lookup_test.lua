@@ -1,7 +1,8 @@
+---@diagnostic disable-next-line: undefined-global
 local test = dofile("tests/zone_distance_support.lua")
 local addon, expectDots = test.addon, test.expectDots
 
-local childrenByRoot = {
+test.mapChildrenByRoot = {
     [947] = { -- Azeroth
         { mapID = 20001, name = "Camp Interior", parentMapID = 20002 },
         { mapID = 20002, name = "Barrens Camp", parentMapID = 1413 },
@@ -11,26 +12,13 @@ local childrenByRoot = {
         { mapID = 20006, name = "City Interior", parentMapID = 1458 },
         { mapID = 20007, name = "Barrens Camp", parentMapID = 1413 },
         { mapID = 20008, name = "Unmapped Camp", parentMapID = 20009 },
+        { mapID = 20011, name = "Outlying Camp", parentMapID = 20012 },
     },
     [2521] = { -- Zephras Isle
         { mapID = 20010, name = "Island Camp", parentMapID = 2521 },
     },
 }
-local submapsByID = {}
-for _, children in pairs(childrenByRoot) do
-    for _, info in ipairs(children) do
-        submapsByID[info.mapID] = info
-    end
-end
-
-local getMapInfo = C_Map.GetMapInfo
-function C_Map.GetMapInfo(mapID)
-    return submapsByID[mapID] or getMapInfo(mapID)
-end
-
-function C_Map.GetMapChildrenInfo(root)
-    return childrenByRoot[root]
-end
+test.mapInfoByID[20012] = { mapID = 20012, name = "Outlying Cave", parentMapID = 1413 }
 
 local barrens = assert(addon.GetActivityEntrance({ mapID = 43 })) -- Wailing Caverns
 local tirisfal = assert(addon.GetActivityEntrance({ mapID = 189 })) -- Scarlet Monastery
@@ -39,6 +27,7 @@ expectDots("Submaps with the same name and zone remain usable", 1, "Barrens Camp
 expectDots("Canonical zone name takes precedence over a submap", 1, "The Barrens", barrens)
 expectDots("A submap inherits its city's zone", 1, "City Interior", tirisfal)
 expectDots("Submaps on separate world maps are indexed", 4, "Island Camp", barrens)
+expectDots("A parent outside the map listing is looked up by ID", 1, "Outlying Camp", barrens)
 
 local reportedZone = "tHe BaRrEnS"
 expectDots("Zone lookup is case-insensitive", 1, reportedZone, barrens)

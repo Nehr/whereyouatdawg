@@ -272,9 +272,12 @@ end
 
 local function ColorTooltipActivities(tooltip, resultID)
     local listing = GetListing(resultID)
-    local activityIDs = listing and listing.activityIDs
-    if not tooltip.activityPool or not IsReadable(activityIDs)
-        or type(activityIDs) ~= "table" or #activityIDs < 2 then
+    if not listing or not tooltip.activityPool then
+        return
+    end
+
+    local activityIDs = listing.activityIDs
+    if not IsReadable(activityIDs) or type(activityIDs) ~= "table" or #activityIDs < 2 then
         return
     end
     for _, activityID in ipairs(activityIDs) do
