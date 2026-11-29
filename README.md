@@ -1,34 +1,30 @@
 # Where You At, Dawg?
 
-**See where group leaders or solo players are relative to the dungeon entrance right in the Group Finder.**
+**See who's already close to the dungeon entrance while you browse Group Finder in World of Warcraft: Forever.**
 
----
+Where You At, Dawg? adds the group leader's or solo player's reported zone to the built-in Looking For Group (LFG) browser. For supported dungeons, color and filled dots show how close they are to the entrance. The dot count conveys distance without relying on color alone.
 
-Looking for a dungeon run? See who’s already close to the entrance while you browse.
+I made this for myself and my friends, then released it in case other players found it useful. I'm a fan of small addons that do one thing well. It works automatically in Group Finder, with no settings, slash commands, or keybindings.
 
-The addon adds the reported zone of the group leader or solo player to the built-in Looking For Group browser. For supported dungeons, color and distance dots show whether they’re nearby, a few zones away, or on another continent. When a listing covers several activities, hover over it to check proximity for each entrance.
+## Installation
 
-## How does it work?
+The addon targets **World of Warcraft: Forever 1.60.1** (interface `16001`) and has no addon dependencies.
+
+Download the addon from [CurseForge](https://www.curseforge.com/wow/addons/where-you-at-dawg).
+
+## How it works
 
 ![Annotated Group Finder results showing reported zones, distance dots, and per-activity tooltip colors](assets/wuad-description.png)
 
 1. **See the zone on the result row.** Compare group and solo listings while you browse.
-2. **Read distance at a glance.** One green dot means nearby. Four red dots mean a different continent or world map.
-3. **Check each activity in the tooltip.** A group listing several dungeons can be close to one entrance and far from another.
-
-Distance is based on zone connections and reflects the reported location of the group leader or solo player. It’s a quick way to judge who’s already close to the entrance.
-
-## Compatibility
-
-World of Warcraft: Forever 1.60.1 (interface `16001`). No other addons are required.
-
-## Using the addon
+2. **Read distance at a glance.** One filled dot means nearby. Four filled dots mean a different continent or world map.
+3. **Hover over a listing with multiple activities.** The tooltip color-codes each activity by proximity to its entrance.
 
 Full-height dungeon results show four dot positions below the zone name.
 
 | Color | Filled dots | Meaning |
 | --- | --- | --- |
-| Green | 1 | In the entrance zone or one zone transition away |
+| Green | 1 | In the entrance zone, one zone transition away, or near a supported shortcut |
 | Yellow | 2 | Two or three zone transitions away |
 | Orange | 3 | Four or more zone transitions away on a known route |
 | Red | 4 | On a different continent or separate world map |
@@ -37,15 +33,29 @@ Full-height dungeon results show four dot positions below the zone name.
 
 Select a single dungeon in the activity filter to show its distance color on the result row.
 
-## Commands and settings
-
-The addon runs automatically. There are no slash commands or settings.
-
 ## Limitations
 
-- Group Finder supplies the reported location. If that information is missing or unreadable, the row shows **Location unavailable**.
-- Proximity requires a recognized zone and an activity with a mapped entrance. The addon shows the reported zone in gray when it cannot estimate distance.
-- Distance counts zone transitions along a built-in set of routes, including selected shortcuts. It does not estimate travel time, exact position, or readiness to enter.
+- If Group Finder can't provide a readable zone, the row shows **Location unavailable**.
+- A readable zone appears in gray when proximity can't be calculated, for example if the addon doesn't recognize the zone or the activity has no mapped entrance.
+- Distance is a rough estimate based on zone transitions and selected shortcuts. A player in the entrance zone can still be a long ride away.
+
+## Support the project
+
+Where You At, Dawg? is free and open source. I build it in my spare time and plan to keep working on it as I play Forever.
+
+- Star the project on GitHub, recommend it to friends and guildmates, or leave a comment on [CurseForge](https://www.curseforge.com/wow/addons/where-you-at-dawg).
+- Report bugs or suggest improvements on [GitHub Issues](https://github.com/Nehr/whereyouatdawg/issues). For a location or distance issue, include the addon version, the activity, the zone shown, and a screenshot if you have one.
+- Contributions to the code, translations, and documentation are welcome.
+
+If you'd like to show your support with a donation, please consider a charity of your choice.
+
+Thank you, and may the Dark Lady watch over you!
+
+## Credits
+
+This was my first Lua project. I used AI as a coding and documentation assistant while learning the language.
+
+My wife created all the artwork, icons, and images. No AI-generated art is used in the project, and she deserves all the credit for it!
 
 ## Building a release
 
@@ -58,12 +68,6 @@ With Python and Lua on your `PATH`, run `python scripts/run_tests.py` from the r
 GitHub Actions runs the same suites on pushes to `main` and pull requests targeting `main`. You can also run them from the **Tests** workflow in the **Actions** tab.
 
 To run one suite directly, pass its file to Lua, for example `lua tests/zone_lookup_test.lua`. The tests use stubbed WoW APIs and run without the game client.
-
-## AI disclaimer
-
-I am a software developer by day and enjoy writing code. However I have never coded something in Lua before, so this has been a learning experience. I've used AI as a coding assistant throughout this project as well as for documentation.
-
-But all artwork, icons and images were created by my wife. No AI-generated art is used in this project, and she deserves all the credit for it!
 
 ## License
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Reuse map data already supplied by the game when indexing zone names.
+- Look up the solo player's zone only when the listing leader's zone is unavailable, and skip row distance calculations when the zone is missing.
+
 ## 1.0.1
 
 - Add a custom icon to the in-game AddOns list.
