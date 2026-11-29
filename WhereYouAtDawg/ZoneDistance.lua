@@ -128,13 +128,13 @@ local function GetNameKey(name)
     end
 end
 
-local function GetZoneForMap(mapID)
+local function GetZoneForMap(mapID, mapsByID)
     while mapID and mapID > 0 do
         if cityZones[mapID] or continentByZone[mapID] then
             return cityZones[mapID] or mapID
         end
 
-        local info = C_Map.GetMapInfo(mapID)
+        local info = mapsByID[mapID] or C_Map.GetMapInfo(mapID)
         mapID = info and info.parentMapID
     end
 end
@@ -154,12 +154,16 @@ end
 
 local function IndexZones()
     zonesByName = {}
+    local mapsByID = {}
     for _, root in ipairs({ 947, 2521 }) do -- Azeroth and Zephras Isle
         for _, info in ipairs(C_Map.GetMapChildrenInfo(root, nil, true) or {}) do
-            local zone = GetZoneForMap(info.mapID)
-            if zone then
-                AddZoneName(info.name, zone)
-            end
+            mapsByID[info.mapID] = info
+        end
+    end
+    for mapID, info in pairs(mapsByID) do
+        local zone = GetZoneForMap(mapID, mapsByID)
+        if zone then
+            AddZoneName(info.name, zone)
         end
     end
 
@@ -177,14 +181,14 @@ local function IndexZones()
 
     -- Prefer the actual zone and city names over any similarly named submaps.
     for zone in pairs(continentByZone) do
-        local info = C_Map.GetMapInfo(zone)
+        local info = mapsByID[zone] or C_Map.GetMapInfo(zone)
         local key = info and GetNameKey(info.name)
         if key then
             zonesByName[key] = zone
         end
     end
     for city, zone in pairs(cityZones) do
-        local info = C_Map.GetMapInfo(city)
+        local info = mapsByID[city] or C_Map.GetMapInfo(city)
         local key = info and GetNameKey(info.name)
         if key then
             zonesByName[key] = zone

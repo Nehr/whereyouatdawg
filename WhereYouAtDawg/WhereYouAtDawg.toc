@@ -4,7 +4,7 @@
 ## IconTexture: Interface\AddOns\WhereYouAtDawg\Media\Icon.png
 ## Author: Nehr
 ## Notes: Shows player zones and their distance from the instance entrance in the Looking For Group browser.
-## Version: 1.0.1
+## Version: 1.0.2
 
 ZoneDistance.lua
 WhereYouAtDawg.lua

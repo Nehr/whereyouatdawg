@@ -59,6 +59,12 @@ GitHub Actions runs the same suites on pushes to `main` and pull requests target
 
 To run one suite directly, pass its file to Lua, for example `lua tests/zone_lookup_test.lua`. The tests use stubbed WoW APIs and run without the game client.
 
+## AI disclaimer
+
+I am a software developer by day and enjoy writing code. However I have never coded something in Lua before, so this has been a learning experience. I've used AI as a coding assistant throughout this project as well as for documentation.
+
+But all artwork, icons and images were created by my wife. No AI-generated art is used in this project, and she deserves all the credit for it!
+
 ## License
 
 Distributed under the [MIT License](LICENSE).

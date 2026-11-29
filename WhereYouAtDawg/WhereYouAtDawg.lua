@@ -48,9 +48,8 @@ end
 local function GetLeaderZone(resultID, numMembers)
     local leader = C_LFGList.GetSearchResultLeaderInfo(resultID)
     local zone = GetPlayerZone(leader)
-    if numMembers == 1 then
-        local player = C_LFGList.GetSearchResultPlayerInfo(resultID, 1)
-        return zone or GetPlayerZone(player)
+    if not zone and numMembers == 1 then
+        return GetPlayerZone(C_LFGList.GetSearchResultPlayerInfo(resultID, 1))
     end
     return zone
 end
@@ -243,8 +242,14 @@ local function UpdateRowLocation(row)
     end
 
     local zone = GetLeaderZone(row.resultID, listing.numMembers)
-    local color, filledDots = addon.GetZoneColor(zone, GetListingColorContext(listing.activityIDs))
-    location.label:SetTextColor(color:GetRGB())
+    local color, filledDots
+    if zone then
+        color, filledDots = addon.GetZoneColor(zone, GetListingColorContext(listing.activityIDs))
+    else
+        color, filledDots = addon.GetZoneColor()
+    end
+    local red, green, blue = color:GetRGB()
+    location.label:SetTextColor(red, green, blue)
     location.label:SetText(zone or LOCATION_UNAVAILABLE)
     location.label:Show()
 
@@ -256,7 +261,7 @@ local function UpdateRowLocation(row)
                 local left = filled and 0 or 0.5
                 dot:SetTexCoord(left, left + 0.5, 0, 1)
                 if filled or filledDots == 0 then
-                    dot:SetVertexColor(color:GetRGB())
+                    dot:SetVertexColor(red, green, blue)
                 else
                     dot:SetVertexColor(0.72, 0.72, 0.72)
                 end
