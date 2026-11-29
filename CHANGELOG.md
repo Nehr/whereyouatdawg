@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Make the Group Finder tooltip's early return explicit when a listing is unavailable.
+- Configure VS Code's Lua diagnostics to recognize Blizzard's Forever Group Finder globals.
+- Simplify the zone lookup test fixtures and add coverage for parent maps missing from the map listing.
+
 ## 1.0.2
 
 - Reuse map data already supplied by the game when indexing zone names.
