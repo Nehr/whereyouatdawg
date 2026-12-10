@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+- Show distance on a Group Finder result when exactly one listed activity matches the filter, even when several activities are selected. With an empty filter, all listed activities count as matches.
+- Add tests for activity filtering, solo location fallback, recycled result rows, and tooltips with duplicate localized activity names.
+- Use named fields for instance entrance zones and area IDs.
+- Include the README screenshot in the release ZIP.
+
 ## 1.0.3
 
 - Make the Group Finder tooltip's early return explicit when a listing is unavailable.
