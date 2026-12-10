@@ -54,52 +54,37 @@ local function GetLeaderZone(resultID, numMembers)
     return zone
 end
 
-local function GetListingColorContext(activityIDs)
+local function GetMatchingActivities(activityIDs, activeFilter)
+    local matches = {}
     if not IsReadable(activityIDs) or type(activityIDs) ~= "table" then
-        return
+        return matches, false
     end
 
-    local browse = LFGBrowseFrame
-    local dropdown = browse and browse.ActivityDropdown
-    local hasFilter = dropdown and #dropdown.selectedValues > 0
-    local singleDungeonFilter = hasFilter and #dropdown.selectedValues == 1
-        and browse.CategoryDropdown:GetValue() == DUNGEON_CATEGORY
-    local multipleActivities = #activityIDs > 1 and not singleDungeonFilter
-    local destination, nearbyZone
+    local allReadable = true
     for _, activityID in ipairs(activityIDs) do
         if not IsReadable(activityID) then
-            return
-        end
-        if multipleActivities or not hasFilter or dropdown:ValueIsSelected(activityID) then
-            local activityInfo = C_LFGList.GetActivityInfoTable(activityID)
-            local zone, nearby = addon.GetActivityEntrance(activityInfo)
-            if not zone then
-                return
-            end
-            destination, nearbyZone = zone, nearby
+            allReadable = false
+        elseif not activeFilter or activeFilter:ValueIsSelected(activityID) then
+            matches[#matches + 1] = activityID
         end
     end
-    if multipleActivities then
+    return matches, allReadable
+end
+
+local function GetListingColorContext(matchingActivities)
+    local destination, nearbyZone
+    for _, activityID in ipairs(matchingActivities) do
+        local activityInfo = C_LFGList.GetActivityInfoTable(activityID)
+        local zone, nearby = addon.GetActivityEntrance(activityInfo)
+        if not zone then
+            return
+        end
+        destination, nearbyZone = zone, nearby
+    end
+    if #matchingActivities > 1 then
         return nil, nil, true
     end
     return destination, nearbyZone
-end
-
-local function ShouldShowDistanceDots(activityIDs)
-    local browse = LFGBrowseFrame
-    local dropdown = browse and browse.ActivityDropdown
-    local selected = dropdown and dropdown.selectedValues
-    if not selected or browse.CategoryDropdown:GetValue() ~= DUNGEON_CATEGORY
-        or not IsReadable(activityIDs) or type(activityIDs) ~= "table" then
-        return false
-    end
-
-    for _, activityID in ipairs(activityIDs) do
-        if IsReadable(activityID) and (#selected == 0 or dropdown:ValueIsSelected(activityID)) then
-            return true
-        end
-    end
-    return false
 end
 
 local function CreateDistanceDots(row, label)
@@ -226,8 +211,15 @@ local function UpdateRowLocation(row)
         rowLocations[row] = location
     end
 
+    local browse = LFGBrowseFrame
+    local dropdown = browse and browse.ActivityDropdown
+    local selected = dropdown and dropdown.selectedValues
+    local activeFilter = selected and #selected > 0 and dropdown
+    local matchingActivities, allReadable = GetMatchingActivities(listing.activityIDs, activeFilter)
+
     -- The full-height result rows have room underneath the location label.
-    local showDots = row.PlaystyleLabel ~= nil and ShouldShowDistanceDots(listing.activityIDs)
+    local showDots = row.PlaystyleLabel ~= nil and #matchingActivities > 0 and selected ~= nil
+        and browse.CategoryDropdown ~= nil and browse.CategoryDropdown:GetValue() == DUNGEON_CATEGORY
     if location.showDots ~= showDots then
         local bottomMargin = row.PlaystyleLabel and 6 or 3
         if showDots then
@@ -243,8 +235,9 @@ local function UpdateRowLocation(row)
 
     local zone = GetLeaderZone(row.resultID, listing.numMembers)
     local color, filledDots
-    if zone then
-        color, filledDots = addon.GetZoneColor(zone, GetListingColorContext(listing.activityIDs))
+    -- An unreadable activity can hide another match, leaving the distance unknown.
+    if zone and allReadable then
+        color, filledDots = addon.GetZoneColor(zone, GetListingColorContext(matchingActivities))
     else
         color, filledDots = addon.GetZoneColor()
     end

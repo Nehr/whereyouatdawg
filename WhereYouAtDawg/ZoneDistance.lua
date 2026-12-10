@@ -56,45 +56,45 @@ local areaZones = {
     [279] = 1416,                   -- Dalaran (Alterac Mountains)
 }
 
--- Instance game map ID -> { entrance zone UI map ID, localized AreaTable ID }.
+-- Instance game map ID -> entrance zone UI map ID and optional localized AreaTable ID.
 local instances = {
-    [33] = { 1421, 209 },     -- Shadowfang Keep
-    [34] = { 1429, 717 },     -- The Stockade
-    [36] = { 1436, 1581 },    -- The Deadmines
-    [43] = { 1413, 718 },     -- Wailing Caverns
-    [47] = { 1413, 491 },     -- Razorfen Kraul
-    [48] = { 1440, 719 },     -- Blackfathom Deeps
-    [70] = { 1418, 1337 },    -- Uldaman
-    [90] = { 1426, 721, hordeNearbyZone = STRANGLETHORN_VALE_MAP_ID }, -- Gnomeregan
-    [109] = { 1435, 1477 },   -- The Temple of Atal'Hakkar
-    [129] = { 1413, 722 },    -- Razorfen Downs
-    [189] = { 1420, 796 },    -- Scarlet Monastery (all wings)
-    [209] = { 1446, 1176 },   -- Zul'Farrak
-    [229] = { 1427, 1583 },   -- Blackrock Spire
-    [230] = { 1427, 1584 },   -- Blackrock Depths
-    [249] = { 1445, 2159 },   -- Onyxia's Lair
-    [289] = { 1422, 2057 },   -- Scholomance
-    [309] = { 1434, 1977 },   -- Zul'Gurub
-    [329] = { 1423, 2017 },   -- Stratholme
-    [349] = { 1443, 2100 },   -- Maraudon
-    [389] = { 1411, 2437 },   -- Ragefire Chasm
-    [409] = { 1427, 2717 },   -- Molten Core
-    [429] = { 1444, 2557 },   -- Dire Maul
-    [469] = { 1427, 2677 },   -- Blackwing Lair
-    [509] = { 1451, 3429 },   -- Ruins of Ahn'Qiraj
-    [531] = { 1451, 3428 },   -- Temple of Ahn'Qiraj
-    [533] = { 1423, 3456 },   -- Naxxramas
-    [2921] = { 1423, 16394 }, -- Naxxramas (Forever map)
-    [2959] = { 1416, 16544 }, -- City of Dalaran
-    [2970] = { 1434, 16550 }, -- The Drowned City
-    [2974] = { 1447, 16554 }, -- Blackmaw Hold
-    [2981] = { 2482 },        -- Hyjal Summit
-    [2994] = { 1445, 16620 }, -- Alcaz Prison
-    [2998] = { 1437, 16732 }, -- Excavation Site: Wetlands
-    [2999] = { 1420, 16611 }, -- Ruins of Lordaeron
-    [3001] = { 1449, 16667 }, -- The Shaper's Terrace
-    [3039] = { 2548, 16842 }, -- Krol'dok Stronghold
-    [3065] = { 1426, 16919 }, -- The Hall of Thanes
+    [33] = { entranceZone = 1421, areaID = 209 }, -- Shadowfang Keep
+    [34] = { entranceZone = 1429, areaID = 717 }, -- The Stockade
+    [36] = { entranceZone = 1436, areaID = 1581 }, -- The Deadmines
+    [43] = { entranceZone = 1413, areaID = 718 }, -- Wailing Caverns
+    [47] = { entranceZone = 1413, areaID = 491 }, -- Razorfen Kraul
+    [48] = { entranceZone = 1440, areaID = 719 }, -- Blackfathom Deeps
+    [70] = { entranceZone = 1418, areaID = 1337 }, -- Uldaman
+    [90] = { entranceZone = 1426, areaID = 721, hordeNearbyZone = STRANGLETHORN_VALE_MAP_ID }, -- Gnomeregan
+    [109] = { entranceZone = 1435, areaID = 1477 }, -- The Temple of Atal'Hakkar
+    [129] = { entranceZone = 1413, areaID = 722 }, -- Razorfen Downs
+    [189] = { entranceZone = 1420, areaID = 796 }, -- Scarlet Monastery (all wings)
+    [209] = { entranceZone = 1446, areaID = 1176 }, -- Zul'Farrak
+    [229] = { entranceZone = 1427, areaID = 1583 }, -- Blackrock Spire
+    [230] = { entranceZone = 1427, areaID = 1584 }, -- Blackrock Depths
+    [249] = { entranceZone = 1445, areaID = 2159 }, -- Onyxia's Lair
+    [289] = { entranceZone = 1422, areaID = 2057 }, -- Scholomance
+    [309] = { entranceZone = 1434, areaID = 1977 }, -- Zul'Gurub
+    [329] = { entranceZone = 1423, areaID = 2017 }, -- Stratholme
+    [349] = { entranceZone = 1443, areaID = 2100 }, -- Maraudon
+    [389] = { entranceZone = 1411, areaID = 2437 }, -- Ragefire Chasm
+    [409] = { entranceZone = 1427, areaID = 2717 }, -- Molten Core
+    [429] = { entranceZone = 1444, areaID = 2557 }, -- Dire Maul
+    [469] = { entranceZone = 1427, areaID = 2677 }, -- Blackwing Lair
+    [509] = { entranceZone = 1451, areaID = 3429 }, -- Ruins of Ahn'Qiraj
+    [531] = { entranceZone = 1451, areaID = 3428 }, -- Temple of Ahn'Qiraj
+    [533] = { entranceZone = 1423, areaID = 3456 }, -- Naxxramas
+    [2921] = { entranceZone = 1423, areaID = 16394 }, -- Naxxramas (Forever map)
+    [2959] = { entranceZone = 1416, areaID = 16544 }, -- City of Dalaran
+    [2970] = { entranceZone = 1434, areaID = 16550 }, -- The Drowned City
+    [2974] = { entranceZone = 1447, areaID = 16554 }, -- Blackmaw Hold
+    [2981] = { entranceZone = 2482 }, -- Hyjal Summit
+    [2994] = { entranceZone = 1445, areaID = 16620 }, -- Alcaz Prison
+    [2998] = { entranceZone = 1437, areaID = 16732 }, -- Excavation Site: Wetlands
+    [2999] = { entranceZone = 1420, areaID = 16611 }, -- Ruins of Lordaeron
+    [3001] = { entranceZone = 1449, areaID = 16667 }, -- The Shaper's Terrace
+    [3039] = { entranceZone = 2548, areaID = 16842 }, -- Krol'dok Stronghold
+    [3065] = { entranceZone = 1426, areaID = 16919 }, -- The Hall of Thanes
 }
 
 local UNKNOWN = CreateColor(0.65, 0.65, 0.65)
@@ -168,8 +168,8 @@ local function IndexZones()
     end
 
     for _, instance in pairs(instances) do
-        if instance[2] then
-            AddZoneName(C_Map.GetAreaInfo(instance[2]), instance[1])
+        if instance.areaID then
+            AddZoneName(C_Map.GetAreaInfo(instance.areaID), instance.entranceZone)
         end
     end
     for areaID, zone in pairs(areaZones) do
@@ -206,7 +206,7 @@ function addon.GetActivityEntrance(activityInfo)
     if instance.hordeNearbyZone and UnitFactionGroup("player") == "Horde" then
         nearbyZone = instance.hordeNearbyZone
     end
-    return instance[1], nearbyZone
+    return instance.entranceZone, nearbyZone
 end
 
 local function GetZoneSteps(destination)

@@ -23,7 +23,11 @@ local areaNames = {
 local test = { addon = {}, mapChildrenByRoot = {}, mapInfoByID = {} }
 
 function CreateColor(red, green, blue)
-    return { r = red, g = green, b = blue }
+    local color = { r = red, g = green, b = blue }
+    function color:GetRGB()
+        return self.r, self.g, self.b
+    end
+    return color
 end
 
 function UnitFactionGroup(unit)

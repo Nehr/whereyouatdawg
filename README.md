@@ -28,10 +28,10 @@ Full-height dungeon results show four dot positions below the zone name.
 | Yellow | 2 | Two or three zone transitions away |
 | Orange | 3 | Four or more zone transitions away on a known route |
 | Red | 4 | On a different continent or separate world map |
-| Light blue | 0 | Known zone with multiple supported activities in the listing |
+| Light blue | 0 | Known zone with multiple matching supported activities |
 | Gray | 0 | Distance unavailable |
 
-Select a single dungeon in the activity filter to show its distance color on the result row.
+When exactly one activity on a listing matches the activity filter, the result row shows the distance to that activity. With an empty filter, all listed activities count as matches.
 
 ## Limitations
 

@@ -25,7 +25,7 @@ def build_dist():
         for path in addon.rglob("*")
         if path.is_file() and path.name not in os_metadata
     }
-    for name in ("README.md", "CHANGELOG.md", "LICENSE"):
+    for name in ("README.md", "CHANGELOG.md", "LICENSE", "assets/wuad-description.png"):
         release_files[name] = repo / name
 
     output = repo / "dist" / f"{addon.name}-{version}.zip"

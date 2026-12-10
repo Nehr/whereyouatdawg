@@ -11,6 +11,7 @@ SUITES = (
     ("Zone and activity lookup", "zone_lookup_test.lua"),
     ("Gnomeregan shortcut", "gnomeregan_test.lua"),
     ("Scarlet Monastery tests", "scarlet_monastery_test.lua"),
+    ("Group Finder hooks", "group_finder_hooks_test.lua"),
 )
 
 
