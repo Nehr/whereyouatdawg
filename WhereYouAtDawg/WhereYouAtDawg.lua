@@ -272,8 +272,15 @@ local function UpdateTooltipActivities(tooltip, resultID)
     end
 
     local activityIDs = listing.activityIDs
-    if not IsReadable(activityIDs) or type(activityIDs) ~= "table" or #activityIDs < 2 then
+    if not IsReadable(activityIDs) or type(activityIDs) ~= "table" or #activityIDs == 0 then
         return
+    end
+    if #activityIDs == 1 then
+        local category = LFGBrowseFrame and LFGBrowseFrame.CategoryDropdown
+        if not IsReadable(listing.numMembers) or listing.numMembers ~= 1
+            or not category or category:GetValue() ~= DUNGEON_CATEGORY then
+            return
+        end
     end
     for _, activityID in ipairs(activityIDs) do
         if not IsReadable(activityID) then

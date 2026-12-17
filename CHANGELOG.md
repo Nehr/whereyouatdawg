@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Tooltips now show the distance to the entrance for solo players queued for just one dungeon.
+
 ## 1.1.0
 
 - Added distance dots for The Barrow Deeps, Hyjal Summit, and Onyxia's Lair.
