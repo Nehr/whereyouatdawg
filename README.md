@@ -18,7 +18,7 @@ Download the addon from [CurseForge](https://www.curseforge.com/wow/addons/where
 
 1. **See the zone on the result row.** Compare group and solo listings while you browse.
 2. **Read distance at a glance.** One filled dot means nearby. Four filled dots mean a different continent or world map.
-3. **Hover to check the distance.** For solo players queued for one dungeon, the tooltip shows the distance beside the dungeon name. For listings with multiple activities, it shows the distance to each entrance.
+3. **Hover to check the distance.** The tooltip shows how far the group leader or solo player is from the dungeon entrance. For listings with multiple activities, it shows the distance to each entrance.
 
 Full-height dungeon and raid rows use four dots to show distance ranges. The tooltip counts zone transitions along the shortest known route, up to **5+ zones away**. For example, a three-zone trip shows **two yellow dots** on the row and **3 zones away** in yellow in the tooltip.
 

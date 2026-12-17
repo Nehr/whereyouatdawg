@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Tooltips now show how far the group leader is from the entrance when a group queues for one dungeon.
+
 ## 1.1.1
 
 - Tooltips now show the distance to the entrance for solo players queued for just one dungeon.

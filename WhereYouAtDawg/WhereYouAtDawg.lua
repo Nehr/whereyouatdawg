@@ -277,8 +277,7 @@ local function UpdateTooltipActivities(tooltip, resultID)
     end
     if #activityIDs == 1 then
         local category = LFGBrowseFrame and LFGBrowseFrame.CategoryDropdown
-        if not IsReadable(listing.numMembers) or listing.numMembers ~= 1
-            or not category or category:GetValue() ~= DUNGEON_CATEGORY then
+        if not category or category:GetValue() ~= DUNGEON_CATEGORY then
             return
         end
     end
