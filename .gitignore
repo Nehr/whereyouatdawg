@@ -1,5 +1,6 @@
 # Generated release packages
 /dist/
+__pycache__/
 
 # OS metadata
 .DS_Store

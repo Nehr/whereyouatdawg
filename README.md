@@ -1,10 +1,10 @@
 # Where You At, Dawg?
 
-**See who's already close to the dungeon entrance while you browse Group Finder in World of Warcraft: Forever.**
+**See who's already close to the dungeon or raid entrance while you browse Group Finder in World of Warcraft: Forever.**
 
-Where You At, Dawg? adds the group leader's or solo player's reported zone to the built-in Looking For Group (LFG) browser. For supported dungeons, color and filled dots show how close they are to the entrance. The dot count conveys distance without relying on color alone.
+Where You At, Dawg? adds the group leader's or solo player's reported zone to the built-in Looking For Group (LFG) browser. For supported dungeons and raids, color and filled dots show how close they are to the entrance. The dot count conveys distance without relying on color alone.
 
-I made this for myself and my friends, then released it in case other players found it useful. I'm a fan of small addons that do one thing well. It works automatically in Group Finder, with no settings, slash commands, or keybindings.
+I made this addon for myself and my friends, then released it in case other players found it useful. It does one useful thing, integrates naturally into the existing interface, and requires nothing from the player after installation. There are no settings, slash commands, or keybindings.
 
 ## Installation
 
@@ -18,9 +18,9 @@ Download the addon from [CurseForge](https://www.curseforge.com/wow/addons/where
 
 1. **See the zone on the result row.** Compare group and solo listings while you browse.
 2. **Read distance at a glance.** One filled dot means nearby. Four filled dots mean a different continent or world map.
-3. **Hover over a listing with multiple activities.** The tooltip color-codes each activity by proximity to its entrance.
+3. **Hover over a listing with multiple activities.** The tooltip shows the distance beside each activity. Shortcuts, different continents, and separate world maps get their own labels.
 
-Full-height dungeon results show four dot positions below the zone name.
+Full-height dungeon and raid rows use four dots to show distance ranges. The tooltip counts zone transitions along the shortest known route, up to **5+ zones away**. For example, a three-zone trip shows **two yellow dots** on the row and **3 zones away** in yellow in the tooltip.
 
 | Color | Filled dots | Meaning |
 | --- | --- | --- |
@@ -32,6 +32,14 @@ Full-height dungeon results show four dot positions below the zone name.
 | Gray | 0 | Distance unavailable |
 
 When exactly one activity on a listing matches the activity filter, the result row shows the distance to that activity. With an empty filter, all listed activities count as matches.
+
+## Raids and special routes
+
+- **The Barrow Deeps** uses the closer entrance in Mount Hyjal or Winterspring. Players reported inside Blackmaw Hold also count as nearby.
+- **Hyjal Summit** uses Mount Hyjal. **Onyxia's Lair** uses Dustwallow Marsh.
+- **Blackrock Depths and Blackrock Spire** use the closer approach from Searing Gorge or Burning Steppes. Routes from Loch Modan go through the Badlands because the direct gate is locked.
+- **City of Dalaran** uses Alterac Mountains for Alliance and Silverpine Forest for Horde. The addon assumes someone can open the sewer gate, even for solo listings.
+- **Gnomeregan** counts all of Stranglethorn Vale as nearby for Horde because of the Booty Bay teleporter.
 
 ## Limitations
 
@@ -59,11 +67,13 @@ My wife created all the artwork, icons, and images. No AI-generated art is used 
 
 ## Building a release
 
-From the repository root, run `python scripts/build_dist.py`. The script reads `## Version` from `WhereYouAtDawg/WhereYouAtDawg.toc` and creates `dist/WhereYouAtDawg-<version>.zip`. A successful build replaces any ZIP with the same version.
+Update `## Version` in `WhereYouAtDawg/WhereYouAtDawg.toc` and add a matching version heading at the top of `CHANGELOG.md`. From the repository root, run `python scripts/release.py`.
+
+The script runs all tests and checks that the versions match before creating `dist/WhereYouAtDawg-<version>.zip`. A successful build replaces any ZIP with the same version. A failed check leaves existing ZIPs untouched. The script builds locally and does not publish the addon.
 
 ## Running tests
 
-With Python and Lua on your `PATH`, run `python scripts/run_tests.py` from the repository root. It reports a result for each suite and exits with a nonzero status if any suite fails.
+With Python and Lua on your `PATH`, run `python scripts/run_tests.py` from the repository root to test without building. It finds Lua suites named `*_test.lua` and Python `unittest` files named `test*.py` in `tests/` and exits with a nonzero status if any suite fails.
 
 GitHub Actions runs the same suites on pushes to `main` and pull requests targeting `main`. You can also run them from the **Tests** workflow in the **Actions** tab.
 

@@ -79,6 +79,8 @@ local function newFontString(text)
         SetMaxLines = noop,
         ClearAllPoints = noop,
         SetPoint = noop,
+        GetNumPoints = function() return 2 end,
+        GetUnboundedStringWidth = function() return 0 end,
         GetText = function(self) return self.text end,
         SetText = function(self, value) self.text = value end,
         SetTextColor = function(self, ...) self.color = { ... } end,
@@ -179,7 +181,7 @@ local ungrouped = newFontString("Donjon")
 local heading = newFontString("Activités")
 local grouped = newFontString("  Donjon")
 local lines = { ungrouped, heading, grouped }
-local tooltip = { activityPool = {} }
+local tooltip = { activityPool = {}, GetWidth = function() return 0 end, SetWidth = noop }
 function tooltip.activityPool:EnumerateActive()
     local index = 0
     return function()

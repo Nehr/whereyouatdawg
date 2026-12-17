@@ -19,6 +19,11 @@ def build_dist():
     if not re.fullmatch(r"[0-9][A-Za-z0-9]*(?:[._+-][A-Za-z0-9]+)*", version):
         raise ValueError(f"{toc.name} must contain exactly one valid ## Version value")
 
+    changelog = (repo / "CHANGELOG.md").read_text(encoding="utf-8-sig")
+    latest = re.search(r"^##[ \t]+(.+)$", changelog, flags=re.MULTILINE)
+    if not latest or latest[1].strip() != version:
+        raise ValueError(f"The first version heading in CHANGELOG.md must be '## {version}'")
+
     os_metadata = {".DS_Store", "Desktop.ini", "Thumbs.db"}
     release_files = {
         path.relative_to(addon).as_posix(): path
@@ -40,8 +45,12 @@ def build_dist():
     return output.relative_to(repo).as_posix()
 
 
-if __name__ == "__main__":
+def main():
     try:
         print(f"Built {build_dist()}")
     except (OSError, ValueError) as error:
         raise SystemExit(f"Build failed: {error}") from None
+
+
+if __name__ == "__main__":
+    main()

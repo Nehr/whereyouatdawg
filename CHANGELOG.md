@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Added distance dots for The Barrow Deeps, Hyjal Summit, and Onyxia's Lair.
+- Tooltips now show the distance to each entrance when a listing has multiple activities.
+- Improved routes around Blackrock Mountain and Loch Modan, and to Dalaran for Horde players.
+- Fixed missing leader locations and misleading distances for places with the same name.
+
 ## 1.0.4
 
 - Show distance on a Group Finder result when exactly one listed activity matches the filter, even when several activities are selected. With an empty filter, all listed activities count as matches.

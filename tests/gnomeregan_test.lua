@@ -9,7 +9,9 @@ local function checkGnomeregan(faction, expectedNearbyZone, expectedShortcutDots
     assert(nearbyZone == expectedNearbyZone, faction .. " Gnomeregan shortcut zone is incorrect")
 
     expectDots(faction .. " Stranglethorn Vale to Gnomeregan", expectedShortcutDots, "Stranglethorn Vale", entrance, nearbyZone)
-    expectDots(faction .. " Booty Bay to Gnomeregan", expectedShortcutDots, "Booty Bay", entrance, nearbyZone)
+    local _, distance = expectDots(faction .. " Booty Bay to Gnomeregan", expectedShortcutDots, "Booty Bay", entrance, nearbyZone)
+    local expected = faction == "Horde" and "shortcut nearby" or "5+ zones away"
+    assert(distance == expected, faction .. " Booty Bay to Gnomeregan should show " .. expected)
     expectDots(faction .. " Ironforge to Gnomeregan", 1, "Ironforge", entrance, nearbyZone)
     expectDots(faction .. " Duskwood to Gnomeregan", 3, "Duskwood", entrance, nearbyZone)
 end

@@ -1,31 +1,33 @@
-"""Run the addon's Lua test suites and report their results."""
+"""Run all Lua suites and Python unit tests, reporting failures together."""
 
 from pathlib import Path
 from shutil import which
 from subprocess import PIPE, STDOUT, run
 import sys
-
-
-SUITES = (
-    ("General zone distance", "zone_distance_test.lua"),
-    ("Zone and activity lookup", "zone_lookup_test.lua"),
-    ("Gnomeregan shortcut", "gnomeregan_test.lua"),
-    ("Scarlet Monastery tests", "scarlet_monastery_test.lua"),
-    ("Group Finder hooks", "group_finder_hooks_test.lua"),
-)
+import unittest
 
 
 def main():
+    repo = Path(__file__).resolve().parents[1]
+    tests = repo / "tests"
+    python_tests = unittest.defaultTestLoader.discover(str(tests))
+    failed = False
+    if python_tests.countTestCases():
+        failed = not unittest.TextTestRunner().run(python_tests).wasSuccessful()
+
     lua = which("lua")
     if lua is None:
         print("Lua was not found on PATH. Install Lua and open a fresh terminal.", file=sys.stderr)
         return 1
 
-    repo = Path(__file__).resolve().parents[1]
-    failed = False
-    for name, filename in SUITES:
+    suites = sorted(tests.glob("*_test.lua"))
+    if not suites:
+        print("No Lua test suites found.", file=sys.stderr)
+        return 1
+
+    for suite in suites:
         result = run(
-            [lua, f"tests/{filename}"],
+            [lua, str(suite.relative_to(repo))],
             cwd=repo,
             stdout=PIPE,
             stderr=STDOUT,
@@ -33,10 +35,10 @@ def main():
             errors="replace",
         )
         if result.returncode == 0:
-            print(f"{name}: passed", flush=True)
+            print(f"{suite.name}: passed", flush=True)
         else:
             failed = True
-            print(f"{name}: failed", flush=True)
+            print(f"{suite.name}: failed", flush=True)
             if result.stdout:
                 print(result.stdout.rstrip(), file=sys.stderr)
 

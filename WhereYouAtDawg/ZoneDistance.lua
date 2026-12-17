@@ -1,5 +1,9 @@
 local _, addon = ...
 local STRANGLETHORN_VALE_MAP_ID = 1434
+local ZEPHRAS_ISLE_MAP_ID = 2521
+local BLACKROCK_ENTRANCES = { 1427, 1428 } -- Searing Gorge and Burning Steppes
+local BARROW_DEEPS_ENTRANCES = { 2482, 1452 } -- Mount Hyjal and Winterspring
+local BLACKMAW_HOLD_AREA_ID = 16554
 
 -- Each route is bidirectional and listed once, using Forever UI map IDs.
 local zoneConnections = {
@@ -13,7 +17,7 @@ local zoneConnections = {
         [1422] = { 1423, 1425 },       -- Western Plaguelands
         [1424] = { 1425 },             -- Hillsbrad Foothills
         [1426] = { 1432 },             -- Dun Morogh
-        [1427] = { 1428, 1432 },       -- Searing Gorge
+        [1427] = { 1428 },             -- Searing Gorge (the Loch Modan gate is locked)
         [1428] = { 1433, 2548 },       -- Burning Steppes
         [1429] = { 1431, 1433, 1436 }, -- Elwynn Forest
         [1430] = { 1431, 1435 },       -- Deadwind Pass
@@ -38,7 +42,7 @@ local zoneConnections = {
         [1450] = { 1452 },                   -- Moonglade
         [1452] = { 2482 },                   -- Winterspring
     },
-    [2521] = { [2521] = {} }, -- Zephras Isle has its own world map.
+    [ZEPHRAS_ISLE_MAP_ID] = { [ZEPHRAS_ISLE_MAP_ID] = {} }, -- Separate world map.
 }
 
 local cityZones = {
@@ -53,10 +57,11 @@ local cityZones = {
 -- Localized AreaTable ID -> parent zone UI map ID.
 local areaZones = {
     [35] = STRANGLETHORN_VALE_MAP_ID, -- Booty Bay
+    [254] = 1427,                   -- Blackrock Mountain (shared name on both sides)
     [279] = 1416,                   -- Dalaran (Alterac Mountains)
 }
 
--- Instance game map ID -> entrance zone UI map ID and optional localized AreaTable ID.
+-- Multiple entrances share a distance cache. The first zone locates the instance itself.
 local instances = {
     [33] = { entranceZone = 1421, areaID = 209 }, -- Shadowfang Keep
     [34] = { entranceZone = 1429, areaID = 717 }, -- The Stockade
@@ -70,30 +75,24 @@ local instances = {
     [129] = { entranceZone = 1413, areaID = 722 }, -- Razorfen Downs
     [189] = { entranceZone = 1420, areaID = 796 }, -- Scarlet Monastery (all wings)
     [209] = { entranceZone = 1446, areaID = 1176 }, -- Zul'Farrak
-    [229] = { entranceZone = 1427, areaID = 1583 }, -- Blackrock Spire
-    [230] = { entranceZone = 1427, areaID = 1584 }, -- Blackrock Depths
+    [229] = { entranceZones = BLACKROCK_ENTRANCES, areaID = 1583 }, -- Blackrock Spire
+    [230] = { entranceZones = BLACKROCK_ENTRANCES, areaID = 1584 }, -- Blackrock Depths
     [249] = { entranceZone = 1445, areaID = 2159 }, -- Onyxia's Lair
     [289] = { entranceZone = 1422, areaID = 2057 }, -- Scholomance
-    [309] = { entranceZone = 1434, areaID = 1977 }, -- Zul'Gurub
     [329] = { entranceZone = 1423, areaID = 2017 }, -- Stratholme
     [349] = { entranceZone = 1443, areaID = 2100 }, -- Maraudon
     [389] = { entranceZone = 1411, areaID = 2437 }, -- Ragefire Chasm
-    [409] = { entranceZone = 1427, areaID = 2717 }, -- Molten Core
     [429] = { entranceZone = 1444, areaID = 2557 }, -- Dire Maul
-    [469] = { entranceZone = 1427, areaID = 2677 }, -- Blackwing Lair
-    [509] = { entranceZone = 1451, areaID = 3429 }, -- Ruins of Ahn'Qiraj
-    [531] = { entranceZone = 1451, areaID = 3428 }, -- Temple of Ahn'Qiraj
-    [533] = { entranceZone = 1423, areaID = 3456 }, -- Naxxramas
-    [2921] = { entranceZone = 1423, areaID = 16394 }, -- Naxxramas (Forever map)
-    [2959] = { entranceZone = 1416, areaID = 16544 }, -- City of Dalaran
+    [2959] = { entranceZone = 1416, hordeEntranceZone = 1421, areaID = 16544 }, -- City of Dalaran (assume sewer access)
     [2970] = { entranceZone = 1434, areaID = 16550 }, -- The Drowned City
-    [2974] = { entranceZone = 1447, areaID = 16554 }, -- Blackmaw Hold
-    [2981] = { entranceZone = 2482 }, -- Hyjal Summit
+    [2974] = { entranceZone = 1447, areaID = BLACKMAW_HOLD_AREA_ID }, -- Blackmaw Hold
+    [2981] = { entranceZone = 2482, areaID = 16597 }, -- Hyjal Summit
     [2994] = { entranceZone = 1445, areaID = 16620 }, -- Alcaz Prison
     [2998] = { entranceZone = 1437, areaID = 16732 }, -- Excavation Site: Wetlands
     [2999] = { entranceZone = 1420, areaID = 16611 }, -- Ruins of Lordaeron
     [3001] = { entranceZone = 1449, areaID = 16667 }, -- The Shaper's Terrace
     [3039] = { entranceZone = 2548, areaID = 16842 }, -- Krol'dok Stronghold
+    [3052] = { entranceZones = BARROW_DEEPS_ENTRANCES, areaID = 16871 }, -- The Barrow Deeps
     [3065] = { entranceZone = 1426, areaID = 16919 }, -- The Hall of Thanes
 }
 
@@ -103,6 +102,16 @@ local NEAR = CreateColor(0.35, 1.00, 0.42)
 local MEDIUM = CreateColor(1.00, 0.88, 0.30)
 local FAR = CreateColor(1.00, 0.56, 0.22)
 local OTHER_CONTINENT = CreateColor(1.00, 0.34, 0.34)
+
+-- Dots identify a distance range. The tooltip counts individual zone transitions.
+local distanceBySteps = {
+    [0] = { color = NEAR,   dots = 1, text = "same zone" },
+    [1] = { color = NEAR,   dots = 1, text = "1 zone away" },
+    [2] = { color = MEDIUM, dots = 2, text = "2 zones away" },
+    [3] = { color = MEDIUM, dots = 2, text = "3 zones away" },
+    [4] = { color = FAR,    dots = 3, text = "4 zones away" },
+    [5] = { color = FAR,    dots = 3, text = "5+ zones away" },
+}
 
 local continentByZone = {}
 local neighborsByZone = {}
@@ -120,6 +129,8 @@ for continent, connections in pairs(zoneConnections) do
 end
 
 local zonesByName
+local hordeEntrancesByName = {}
+local blackmawHoldName
 local stepsByDestination = {}
 
 local function GetNameKey(name)
@@ -143,33 +154,47 @@ local function AddZoneName(name, zone)
     local key = GetNameKey(name)
     if key then
         local existing = zonesByName[key]
-        -- Some cave maps share names. Leave ambiguous names uncolored.
+        -- An unresolved parent also makes a shared name ambiguous, in either lookup order.
         if existing == nil then
-            zonesByName[key] = zone
+            zonesByName[key] = zone or false
         elseif existing ~= zone then
             zonesByName[key] = false
         end
+        return key
     end
+end
+
+local function GetEntrance(instance)
+    if (instance.hordeEntranceZone or instance.hordeNearbyZone) and UnitFactionGroup("player") == "Horde" then
+        return instance.hordeEntranceZone or instance.entranceZone, instance.hordeNearbyZone
+    end
+    return instance.entranceZone or instance.entranceZones
+end
+
+local function FirstZone(destination)
+    return type(destination) == "table" and destination[1] or destination
 end
 
 local function IndexZones()
     zonesByName = {}
     local mapsByID = {}
-    for _, root in ipairs({ 947, 2521 }) do -- Azeroth and Zephras Isle
+    for _, root in ipairs({ 947, ZEPHRAS_ISLE_MAP_ID }) do -- Azeroth and Zephras Isle
         for _, info in ipairs(C_Map.GetMapChildrenInfo(root, nil, true) or {}) do
             mapsByID[info.mapID] = info
         end
     end
     for mapID, info in pairs(mapsByID) do
-        local zone = GetZoneForMap(mapID, mapsByID)
-        if zone then
-            AddZoneName(info.name, zone)
-        end
+        AddZoneName(info.name, GetZoneForMap(mapID, mapsByID))
     end
 
     for _, instance in pairs(instances) do
-        if instance.areaID then
-            AddZoneName(C_Map.GetAreaInfo(instance.areaID), instance.entranceZone)
+        local name = C_Map.GetAreaInfo(instance.areaID)
+        -- Compare map names using physical locations before applying faction-specific access.
+        local key = AddZoneName(name, instance.entranceZone or instance.entranceZones[1])
+        if key and instance.hordeEntranceZone then
+            hordeEntrancesByName[key] = instance.hordeEntranceZone
+        elseif instance.areaID == BLACKMAW_HOLD_AREA_ID then
+            blackmawHoldName = key
         end
     end
     for areaID, zone in pairs(areaZones) do
@@ -198,15 +223,9 @@ end
 
 function addon.GetActivityEntrance(activityInfo)
     local instance = activityInfo and instances[activityInfo.mapID]
-    if not instance then
-        return
+    if instance then
+        return GetEntrance(instance)
     end
-
-    local nearbyZone
-    if instance.hordeNearbyZone and UnitFactionGroup("player") == "Horde" then
-        nearbyZone = instance.hordeNearbyZone
-    end
-    return instance.entranceZone, nearbyZone
 end
 
 local function GetZoneSteps(destination)
@@ -215,8 +234,14 @@ local function GetZoneSteps(destination)
         return steps
     end
 
-    steps = { [destination] = 0 }
-    local queue = { destination }
+    -- Start at every entrance so the first visit to a zone gives its shortest route.
+    local entrances = type(destination) == "table" and destination or { destination }
+    steps = {}
+    local queue = {}
+    for index, zone in ipairs(entrances) do
+        steps[zone] = 0
+        queue[index] = zone
+    end
     local head = 1
     while head <= #queue do
         local current = queue[head]
@@ -233,7 +258,7 @@ local function GetZoneSteps(destination)
 end
 
 function addon.GetZoneColor(areaName, destination, nearbyZone, multipleActivities)
-    local destinationContinent = continentByZone[destination]
+    local destinationContinent = continentByZone[FirstZone(destination)]
     local name = GetNameKey(areaName)
     if not name or (not destinationContinent and not multipleActivities) then
         return UNKNOWN, 0
@@ -248,20 +273,25 @@ function addon.GetZoneColor(areaName, destination, nearbyZone, multipleActivitie
     if multipleActivities then
         return MULTIPLE_ACTIVITIES, 0
     end
+    -- The third Barrow Deeps entrance is inside Blackmaw Hold.
+    if destination == BARROW_DEEPS_ENTRANCES and name == blackmawHoldName then
+        return NEAR, 1, "via Blackmaw Hold"
+    end
+    if hordeEntrancesByName[name] and UnitFactionGroup("player") == "Horde" then
+        zone = hordeEntrancesByName[name]
+    end
     if zone == nearbyZone then
-        return NEAR, 1
+        return NEAR, 1, "shortcut nearby"
     end
     if continentByZone[zone] ~= destinationContinent then
-        return OTHER_CONTINENT, 4
+        local separateMap = continentByZone[zone] == ZEPHRAS_ISLE_MAP_ID or destinationContinent == ZEPHRAS_ISLE_MAP_ID
+        return OTHER_CONTINENT, 4, separateMap and "different world map" or "different continent"
     end
 
     local steps = GetZoneSteps(destination)[zone]
     if not steps then
         return UNKNOWN, 0
-    elseif steps <= 1 then
-        return NEAR, 1
-    elseif steps <= 3 then
-        return MEDIUM, 2
     end
-    return FAR, 3
+    local distance = distanceBySteps[math.min(steps, 5)]
+    return distance.color, distance.dots, distance.text
 end

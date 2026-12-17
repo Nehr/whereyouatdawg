@@ -2,6 +2,7 @@ local addonName, addon = ...
 
 local GROUP_FINDER_ADDON = "Blizzard_GroupFinder_VanillaStyle"
 local DUNGEON_CATEGORY = 2
+local RAID_CATEGORY = 114
 local LOCATION_UNAVAILABLE = "Location unavailable"
 local LOCATION_RIGHT_INSET = 12
 local ROLES_TOP_INSET = 10
@@ -13,6 +14,7 @@ local DOT_SIZE = 7
 local DOT_SPACING = 3
 local DOT_BOTTOM_INSET = 9
 local DOT_LABEL_GAP = 2
+local TOOLTIP_HORIZONTAL_PADDING = 22 -- Group Finder leaves 11 pixels on each side.
 local DOT_TEXTURE = "Interface\\AddOns\\" .. addonName .. "\\Media\\DistanceDots.tga"
 local rowLocations = {}
 local scaledRoleIcons = {}
@@ -33,8 +35,7 @@ local function GetListing(resultID)
     end
 
     local listing = C_LFGList.GetSearchResultInfo(resultID)
-    if IsReadable(listing) and listing and IsReadable(listing.isDelisted) and not listing.isDelisted
-        and IsReadable(listing.numMembers) then
+    if IsReadable(listing) and listing and IsReadable(listing.isDelisted) and not listing.isDelisted then
         return listing
     end
 end
@@ -48,7 +49,7 @@ end
 local function GetLeaderZone(resultID, numMembers)
     local leader = C_LFGList.GetSearchResultLeaderInfo(resultID)
     local zone = GetPlayerZone(leader)
-    if not zone and numMembers == 1 then
+    if not zone and IsReadable(numMembers) and numMembers == 1 then
         return GetPlayerZone(C_LFGList.GetSearchResultPlayerInfo(resultID, 1))
     end
     return zone
@@ -218,8 +219,9 @@ local function UpdateRowLocation(row)
     local matchingActivities, allReadable = GetMatchingActivities(listing.activityIDs, activeFilter)
 
     -- The full-height result rows have room underneath the location label.
+    local category = browse and browse.CategoryDropdown and browse.CategoryDropdown:GetValue()
     local showDots = row.PlaystyleLabel ~= nil and #matchingActivities > 0 and selected ~= nil
-        and browse.CategoryDropdown ~= nil and browse.CategoryDropdown:GetValue() == DUNGEON_CATEGORY
+        and (category == DUNGEON_CATEGORY or category == RAID_CATEGORY)
     if location.showDots ~= showDots then
         local bottomMargin = row.PlaystyleLabel and 6 or 3
         if showDots then
@@ -263,7 +265,7 @@ local function UpdateRowLocation(row)
     end
 end
 
-local function ColorTooltipActivities(tooltip, resultID)
+local function UpdateTooltipActivities(tooltip, resultID)
     local listing = GetListing(resultID)
     if not listing or not tooltip.activityPool then
         return
@@ -281,7 +283,7 @@ local function ColorTooltipActivities(tooltip, resultID)
 
     -- Use Blizzard's localized labels and grouping because the pool has no activity IDs.
     local leaderZone = GetLeaderZone(resultID, listing.numMembers)
-    local colorsByLabel = {}
+    local distancesByLabel = {}
     for groupID, groupActivities in pairs(LFGUtil_OrganizeActivitiesByActivityGroup(activityIDs)) do
         for _, activityID in ipairs(groupActivities) do
             local info = C_LFGList.GetActivityInfoTable(activityID)
@@ -289,22 +291,36 @@ local function ColorTooltipActivities(tooltip, resultID)
             if name then
                 local label = groupID == 0 and name or string.format(LFG_LIST_INDENT, name)
                 local destination, nearbyZone = addon.GetActivityEntrance(info)
-                local color = addon.GetZoneColor(leaderZone, destination, nearbyZone)
-                local existing = colorsByLabel[label]
+                local color, _, distance = addon.GetZoneColor(leaderZone, destination, nearbyZone)
+                local existing = distancesByLabel[label]
                 if existing == nil then
-                    colorsByLabel[label] = color
-                elseif existing ~= color then
-                    colorsByLabel[label] = addon.GetZoneColor()
+                    distancesByLabel[label] = { color = color, text = distance }
+                elseif existing.color ~= color then
+                    existing.color = addon.GetZoneColor()
+                    existing.text = nil
+                elseif existing.text ~= distance then
+                    -- Two localized names can share a color but have different distances.
+                    existing.text = nil
                 end
             end
         end
     end
 
+    local width = tooltip:GetWidth()
     for fontString in tooltip.activityPool:EnumerateActive() do
-        local color = colorsByLabel[ReadText(fontString:GetText())]
-        if color then
-            fontString:SetTextColor(color:GetRGB())
+        local label = ReadText(fontString:GetText())
+        local distance = distancesByLabel[label]
+        -- Activity lines also have a right anchor. Group headings only have a left anchor.
+        if distance and fontString:GetNumPoints() > 1 then
+            fontString:SetTextColor(distance.color:GetRGB())
+            if distance.text then
+                fontString:SetText(label .. " (" .. distance.text .. ")")
+                width = math.max(width, fontString:GetUnboundedStringWidth() + TOOLTIP_HORIZONTAL_PADDING)
+            end
         end
+    end
+    if width > tooltip:GetWidth() then
+        tooltip:SetWidth(math.ceil(width))
     end
 end
 
@@ -314,7 +330,7 @@ local function InstallHooks()
     end
 
     hooksecurefunc("LFGBrowseSearchEntry_Update", UpdateRowLocation)
-    hooksecurefunc("LFGBrowseSearchEntryTooltip_UpdateAndShow", ColorTooltipActivities)
+    hooksecurefunc("LFGBrowseSearchEntryTooltip_UpdateAndShow", UpdateTooltipActivities)
     return true
 end
 

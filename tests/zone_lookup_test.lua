@@ -13,6 +13,9 @@ test.mapChildrenByRoot = {
         { mapID = 20007, name = "Barrens Camp", parentMapID = 1413 },
         { mapID = 20008, name = "Unmapped Camp", parentMapID = 20009 },
         { mapID = 20011, name = "Outlying Camp", parentMapID = 20012 },
+        { mapID = 20013, name = "Shared Mine", parentMapID = 1413 },
+        { mapID = 20014, name = "Shared Mine", parentMapID = 20009 },
+        { mapID = 20015, name = "Blackmaw Hold", parentMapID = 20009 },
     },
     [2521] = { -- Zephras Isle
         { mapID = 20010, name = "Island Camp", parentMapID = 2521 },
@@ -22,6 +25,7 @@ test.mapInfoByID[20012] = { mapID = 20012, name = "Outlying Cave", parentMapID =
 
 local barrens = assert(addon.GetActivityEntrance({ mapID = 43 })) -- Wailing Caverns
 local tirisfal = assert(addon.GetActivityEntrance({ mapID = 189 })) -- Scarlet Monastery
+local barrowDeeps = assert(addon.GetActivityEntrance({ mapID = 3052 }))
 expectDots("Nested submap resolves to its zone", 1, "Camp Interior", barrens)
 expectDots("Submaps with the same name and zone remain usable", 1, "Barrens Camp", barrens)
 expectDots("Canonical zone name takes precedence over a submap", 1, "The Barrens", barrens)
@@ -35,6 +39,8 @@ expectDots("Zone lookup is case-insensitive", 1, reportedZone, barrens)
 local unknownColor = expectDots("Missing location", 0, nil, barrens)
 local noDistanceCases = {
     { "Ambiguous locations", "Shared Cave", barrens },
+    { "A shared name with an unresolved parent", "Shared Mine", barrens },
+    { "An ambiguous name cannot confirm the Blackmaw entrance", "Blackmaw Hold", barrowDeeps },
     { "A submap with an unknown parent", "Unmapped Camp", barrens },
     { "Empty location", "", barrens },
     { "Non-text location", 1413, barrens },
@@ -56,4 +62,3 @@ assert(secretColor == unknownColor, "Unreadable locations should use the unavail
 assert(addon.GetActivityEntrance(nil) == nil, "Missing activity data should yield no entrance")
 assert(addon.GetActivityEntrance({}) == nil, "An activity without a map ID should yield no entrance")
 assert(addon.GetActivityEntrance({ mapID = 99999 }) == nil, "An unmapped activity should yield no entrance")
-assert(addon.GetActivityEntrance({ mapID = 2981 }) == 2482, "Hyjal Summit should resolve without an area name")
